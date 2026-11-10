@@ -4,6 +4,7 @@
 :root{color-scheme:light;--ink:#182b23;--green:#194d39;--muted:#52665b;--line:#d7e1d8;--paper:#f5f7f1;--lime:#d4ee9d}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Leelawadee UI",Tahoma,sans-serif}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--green)}:focus-visible{outline:3px solid #328452;outline-offset:4px}header{background:#fff;border-bottom:1px solid var(--line)}.wrap{max-width:1160px;margin:auto;padding-inline:28px}.bar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;letter-spacing:.08em;font-size:13px}.brand b{display:inline-grid;place-items:center;background:var(--green);color:var(--lime);width:34px;height:34px;border-radius:10px;margin-right:8px;font-size:19px}.label,.eyebrow{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}.label{color:var(--muted)}main{padding-block:28px 55px}.hero{background:#123d2e;color:white;border-radius:24px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1.45fr 1fr;gap:34px;align-items:center}.eyebrow{color:#c6e98b}.hero h1{font-size:clamp(35px,5.6vw,70px);line-height:1.04;letter-spacing:-.055em;margin:17px 0 21px}.hero p{color:#e1eee4;max-width:490px;margin:0}.hero aside{background:#20533e;border:1px solid #47725a;border-radius:18px;padding:20px}.hero svg{display:block;width:100%;height:auto}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#ecf6e9}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#d4ee9d;margin-right:5px}.legend span+span:before{background:#ffbc82}.meta{margin-top:18px;display:flex;gap:7px;flex-wrap:wrap}.meta span,.chip{border-radius:50px;border:1px solid #72917e;padding:4px 10px;font-size:12px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0;border-bottom:1px solid var(--line)}.tabs{display:flex;gap:8px}.tabs button{color:var(--green);border:0;background:transparent;padding:12px 14px;border-bottom:3px solid transparent;font-weight:700}.tabs button[aria-current]{border-color:var(--green);background:#e7efdf;border-radius:10px 10px 0 0}.meter{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);white-space:nowrap}progress{width:85px;height:9px;accent-color:var(--green)}h2{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:0 0 9px}.intro{margin:0 0 20px;color:var(--muted)}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.node{position:relative;text-align:left;background:#fff;color:var(--ink);padding:20px;border:1px solid var(--line);border-radius:16px;min-height:157px}.node:hover{border-color:#5b826b;background:#fafff4}.node strong{display:block;font-size:19px;margin:8px 0 4px}.node small{display:block;color:var(--muted);font-size:14px}.node .arrow{position:absolute;right:17px;top:17px;color:var(--green)}.node .label{color:var(--green)}.ribbon{margin:18px 0 30px;font-size:13px;color:var(--green);background:#e6eedf;border-radius:12px;padding:12px 16px}.note{border:1px solid #e7d6a8;background:#fff8e7;border-radius:14px;padding:16px 20px;margin:20px 0}.note p{margin:5px 0}.detail{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px}.side{display:flex;flex-direction:column;gap:6px;align-self:start}.side button,.soft{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;text-align:left;color:var(--ink)}.side button[aria-current]{background:var(--green);color:white;border-color:var(--green)}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.2vw,34px)}.panel h3{font-size:19px;margin:24px 0 8px}.panel p{margin:8px 0}.task{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer}.task:has(input:checked){background:#edf5e4}.task input{width:18px;height:18px;accent-color:var(--green);flex:none;margin:4px 0 0}.task span{display:block}.task small{display:block;color:var(--muted);font-size:14px;margin-top:3px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.chip{background:#edf5e4;border-color:var(--line)}.outputs{background:#edf5e4;border-radius:12px;padding:13px 16px;margin-top:18px}.outputs ul{margin:6px 0;padding-left:22px}.pager{display:flex;justify-content:space-between;gap:9px;margin-top:18px}.pager button:disabled{opacity:.4;cursor:default}.source{margin-top:30px;border-top:1px solid var(--line);padding-top:15px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}code{overflow-wrap:anywhere} [hidden]{display:none!important}@media(max-width:780px){.hero{grid-template-columns:1fr}.hero aside{max-width:450px}.detail{grid-template-columns:1fr}.side{display:grid;grid-template-columns:repeat(2,1fr)}.map{grid-template-columns:repeat(2,1fr)}}@media(max-width:460px){.wrap{padding-inline:14px}.map{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column;padding-bottom:9px}.hero{padding:22px}.bar .label{display:none}}
 /* Reading-first dark theme */
 :root{color-scheme:dark;--ink:#edf3f5;--green:#9ee6bf;--muted:#b3c2cb;--line:#354854;--paper:#101922;--lime:#b9edc9}body{background:var(--paper);color:var(--ink);font:17px/1.85 "Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif}header{background:#14212b}.hero{background:linear-gradient(135deg,#183f38,#182d39)}.hero aside{background:#203c3c;border-color:#496e66}.hero h1{letter-spacing:-.035em}.hero p{color:#d4e6df}.label,.eyebrow{font-family:"Noto Sans Thai","Leelawadee UI",system-ui,sans-serif;letter-spacing:.02em}.brand b{background:#294f43;color:#c5f4d2}.meta span{border-color:#71988a}.tabs button{color:var(--ink)}.tabs button[aria-current]{border-color:var(--green);background:#203840}.node,.panel,.side button,.soft{background:#192833;color:var(--ink)}.node:hover{background:#223843;border-color:#85cfae}.node .label,.node .arrow{color:var(--green)}.side button[aria-current]{background:#285748;color:#fff;border-color:#78ba99}.ribbon,.chip,.outputs,.task:has(input:checked){background:#213b39;color:var(--ink)}.note{background:#3a3326;border-color:#7d6943}.task{align-items:flex-start}.task small{font-size:15px;line-height:1.8;color:#c2d0d6}.task strong{font-size:17px}.task input{accent-color:#69c99a}.guide-text{margin:12px 0 6px 30px;padding:0 0 0 20px}.guide-text li{margin:7px 0}.guide-text strong{color:#b9edc9}.guide-check{margin:12px 0 16px 30px;padding:10px 14px;background:#263d3a;border-left:3px solid #8bdbad;border-radius:6px}.panel h3{margin-top:30px}.panel{max-width:100%;overflow-wrap:anywhere}a{color:#a6dfc6}:focus-visible{outline-color:#b7f2d0}@media(max-width:780px){.guide-text,.guide-check{margin-left:0}}
+.build-guide{margin:24px 0;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:14px;background:#14222b}.build-guide h3:first-child{margin-top:0}.build-guide ol{padding-inline-start:1.5rem}.build-guide li{margin:.5rem 0}.build-guide pre{white-space:pre;overflow:auto;background:#0d171e;padding:14px;border:1px solid var(--line);border-radius:8px;font-size:.84rem;line-height:1.6}.build-guide pre code{overflow-wrap:normal}.build-guide summary{cursor:pointer;color:var(--green);font-weight:700}.task{cursor:default}.task label,.task input{cursor:pointer}
 </style></head>
 <body><header><div class="wrap bar"><div class="brand"><b aria-hidden="true">▦</b> RETAIL LAB</div><span class="label">DATA SCIENCE PORTFOLIO / PROJECT 01</span></div></header>
 <main class="wrap"><section class="hero"><div><div class="eyebrow">BUILD ROADMAP · FRESH RETAIL</div><h1>Smart Retail<br>Inventory Copilot</h1><p>พยากรณ์ความต้องการที่ยอดขายมองไม่เห็นเมื่อสินค้าหมด แล้วใช้ผลพยากรณ์ช่วยวางแผนสั่งเติมสินค้าสด</p><div class="meta"><span>FreshRetailNet-50K</span><span>พยากรณ์ล่วงหน้า 1 วัน</span><span>6 ช่วงงาน</span></div></div>
@@ -89,7 +90,143 @@ const walkthrough = [
 ['สร้าง environment ใหม่จากไฟล์ dependency ที่ตรึงเวอร์ชัน รันข้อมูลตัวอย่างผ่าน pipeline จนเปิดเดโมได้ ลอง SKU ปกติ SKU ข้อมูลขาด และวันไม่มี forecast จับภาพหน้าจอหรืออัดวิดีโอ 2–3 นาที','เช็ก: คำสั่งใน README ใช้งานได้ตามลำดับจากเครื่องสะอาด']
 ]
 ];
+const repoLayout = `DataSci1/
+├── README.md, .gitignore, smart-retail-roadmap.html
+├── requirements.txt               # เวอร์ชันที่ทดสอบแล้ว
+├── configs/mvp.json                # cohort, cutoff, seed, simulation
+├── scripts/                       # 01_download.py … 06_simulate.py
+├── notebooks/01_stockout_eda.ipynb  # ใช้สำรวจและเล่าเรื่อง
+├── tests/                         # ตรวจเวลาและสมการสต็อก
+├── app.py                         # Streamlit demo
+├── demo/                          # ตัวอย่างสังเคราะห์ขนาดเล็ก
+├── reports/                       # สรุปผล ตาราง กราฟ และภาพเดโม
+└── data/                          # raw, processed, artifacts (ไม่เข้า Git)`;
+const buildPlan = [
+{
+  input: 'เริ่มจาก repo DataSci1 ที่เชื่อม GitHub แล้ว เปิด PowerShell ที่ root และใช้ Python 3.11 ถ้ามี Python หลายเวอร์ชันให้ตรวจด้วย py -0p',
+  setup: `git status --short --branch
+py -3.11 -m venv .venv
+$py = '.\\.venv\\Scripts\\python.exe'
+& $py -m pip install polars huggingface_hub pandas pyarrow lightgbm scikit-learn plotly streamlit jupyter pytest
+& $py -m pip freeze | Set-Content -Encoding utf8 requirements.txt
+New-Item -ItemType Directory -Force -Path configs,scripts,notebooks,tests,reports,data/raw,data/processed,data/artifacts | Out-Null`,
+  files: 'README.md: โจทย์และขอบเขต · configs/mvp.json: city_id, first_category_id, max_pairs, seed, sales_hours, validation_windows · scripts/01_download.py: ดาวน์โหลดและเขียน manifest',
+  recipe: [
+    'ใช้ huggingface_hub.HfApi().dataset_info() หา SHA ของ Dingdong-Inc/FreshRetailNet-50K แล้วใช้ snapshot_download(repo_type="dataset", revision=SHA, local_dir="data/raw", allow_patterns="*.parquet") ตรวจชื่อไฟล์และ split ที่ได้จริงก่อนเขียน glob แยก train/test',
+    'ใช้ Polars scan_parquet ตรวจ schema และช่วงวันของแต่ละ split ก่อนอ่านข้อมูลทั้งหมด เลือกเมือง หมวด และคู่ร้าน–สินค้าจาก train บันทึกคู่ที่เลือกไว้แล้วใช้รายการเดียวกันกรองทุก split หาก official split มีช่วงวันทับกัน ให้กำหนด holdout ตามวันที่เองและจดเหตุผล',
+    'ให้สคริปต์พิมพ์ revision, จำนวนแถว, ช่วงวันที่ และ path ที่บันทึก หากไฟล์หายหรือ schema ไม่ตรง ให้หยุดพร้อมบอกชื่อไฟล์หรือคอลัมน์ที่มีปัญหา'
+  ],
+  run: '& $py scripts/01_download.py',
+  gate: 'ได้ data/raw ที่ตรึง revision, data_manifest.json และ configs/mvp.json ที่ระบุขอบเขตทดลอง อ่านซ้ำแล้วได้ cohort เดิม ตรวจ git status ว่าไม่มี data/ หรือ .venv/',
+  stage: 'README.md .gitignore requirements.txt configs/mvp.json scripts/01_download.py',
+  commit: 'Set up retail project and dataset intake'
+},
+{
+  input: 'ใช้ raw Parquet, manifest และ cohort จากช่วง 01',
+  files: 'scripts/02_prepare.py · notebooks/01_stockout_eda.ipynb · reports/data_quality.md',
+  recipe: [
+    'ใช้ dt เป็น Date ตรวจ key (store_id, product_id, dt) ว่าไม่ซ้ำ ตรวจ list ทั้งสองยาว 24 ค่าแล้ว explode พร้อม hour 0–23 เก็บเฉพาะ cohort ที่เลือก และเพิ่ม split กับสถานะของแต่ละชั่วโมง',
+    'ใช้ชั่วโมงเดียวกันทั้ง target และการวัดผล ลองเทียบขอบ 06:00–22:00 กับ stock_hour6_22_cnt หลายวันเพื่อยืนยันว่าจะนับปลายช่วงแบบไหน ถ้าไม่ตรงให้บันทึกข้อยกเว้นก่อนทำต่อ',
+    'สรุปยอดจริงและสถานะเป็นรายวัน เก็บแถวที่หายหรือไม่ทราบสถานะด้วย flag และแยกออกจากวันสมบูรณ์ ใช้ notebook ทำกราฟหนึ่งกรณีขายเป็นศูนย์แต่มีของ และอีกกรณีหมดช่วงพีก'
+  ],
+  run: '& $py scripts/02_prepare.py\n& $py -m jupyter lab',
+  gate: 'ได้ hourly.parquet, daily.parquet และรายงานที่บอกจำนวนวันขาดหรือข้อมูลผิดปกติ ตรวจข้อมูลหนึ่งวันด้วยมือแล้วได้ผลตรงกับสคริปต์',
+  stage: 'scripts/02_prepare.py notebooks/01_stockout_eda.ipynb reports/data_quality.md',
+  commit: 'Prepare hourly stockout data and document quality'
+},
+{
+  input: 'ใช้ hourly.parquet และวันแบ่ง fold ที่กำหนดไว้',
+  files: 'scripts/03_recover.py · tests/test_recovery.py · reports/recovery.md',
+  recipe: [
+    'เขียน fit จากชั่วโมงที่มีสินค้าในอดีตและ predict เฉพาะชั่วโมงหมด เริ่มจาก median ของคู่ร้าน–สินค้า × ชั่วโมง × วันในสัปดาห์ ถ้าตัวอย่างน้อยกว่า 5 ให้ถอยไปหมวด × ชั่วโมง แล้วค่ากลางรวม เก็บ fallback_level',
+    'รวม observed_sales + estimated_missing เป็น recovered_demand เก็บ imputed_share = estimated_missing / recovered_demand เมื่อยอดรวมเป็นบวก และติด flag แยกวันที่ missing กับวันที่หมดทั้งวัน',
+    'ใช้ seed ใน config สร้าง pseudo-stockout จากชั่วโมงที่มียอดจริง เก็บเฉลยไว้แยก แล้ววัดเฉพาะช่วงที่ซ่อน เทียบกับค่ากลางรายชั่วโมงแบบง่าย บันทึก MAE, bias และจำนวนตัวอย่างของแต่ละรูปแบบ'
+  ],
+  run: '& $py scripts/03_recover.py\n& $py -m pytest tests/test_recovery.py',
+  gate: 'ได้ recovered_demand.parquet และรายงาน pseudo-stockout วันไม่หมดมียอดเท่าเดิม และการแก้ข้อมูลอนาคตไม่เปลี่ยนค่าประมาณในอดีต',
+  stage: 'scripts/03_recover.py tests/test_recovery.py reports/recovery.md',
+  commit: 'Estimate demand hidden by stockouts'
+},
+{
+  input: 'ใช้ daily.parquet, recovered_demand.parquet และ config การแบ่งเวลา',
+  files: 'scripts/04_features.py · scripts/05_forecast.py · tests/test_features.py · reports/forecast.md',
+  recipe: [
+    'ตั้ง target_date = cutoff_date + 1 วัน ทำ lag ด้วยการ join วันที่จริงหรือเติมปฏิทินต่อคู่ก่อน shift เพื่อให้ lag 7 หมายถึง 7 วัน ไม่ใช่ 7 แถว เก็บ cutoff และวันล่าสุดที่แต่ละ feature ใช้',
+    'รัน seasonal naïve ก่อน แล้วฝึก LightGBM สองแบบบน features และ fold เดียวกัน แบบหนึ่งใช้ยอดดิบ อีกแบบใช้ recovered target เลือกโมเดลจาก validation แล้ววัด holdout ตามแผน ใช้วันมียอดจริงสมบูรณ์และแถวชุดเดียวกันรายงาน MAE, WAPE และ bias',
+    'ฝึก quantile สำหรับ P50/P90 ตรวจ P90 coverage และ crossing บันทึกค่าพยากรณ์ที่ไม่ติดลบพร้อมรุ่นโมเดล แยกรายงานข้อจำกัดของวันสินค้าหมดและสัดส่วนแถวที่ใช้วัดจริง'
+  ],
+  run: '& $py scripts/04_features.py\n& $py scripts/05_forecast.py\n& $py -m pytest tests/test_features.py',
+  gate: 'ได้ forecast.parquet พร้อม key และ cutoff, ตาราง baseline เทียบโมเดล และผลทดสอบว่าแก้ข้อมูลหลัง cutoff แล้ว features เดิมไม่เปลี่ยน หากโมเดลแพ้ baseline ให้รายงานผลจริง',
+  stage: 'scripts/04_features.py scripts/05_forecast.py tests/test_features.py reports/forecast.md',
+  commit: 'Backtest demand forecasts against a seasonal baseline'
+},
+{
+  input: 'ใช้ forecast.parquet และ demand path เดียวกันสำหรับทุกนโยบาย',
+  files: 'scripts/06_simulate.py · tests/test_inventory.py · reports/inventory.md · reports/fill_rate_vs_waste.png',
+  recipe: [
+    'เริ่มจาก 1 SKU และตัวอย่าง 3 วัน เขียนสต็อกเป็นล็อตตามวันหมดอายุ รับของก่อนขาย ตัดล็อตเก่าก่อน ทิ้งล็อตหมดอายุหลังขาย แล้วคำนวณ order สำหรับวันถัดไป',
+    'ตั้ง order = max(0, forecast เป้าหมาย − inventory position ที่ยังขายได้วันถัดไป) เก็บยอดสั่ง รับ ขาย ขาด ทิ้ง และคงเหลือรายวัน แยก baseline, P50 และ P90 โดยคุมสต็อกตั้งต้น อายุสินค้าและ demand ให้เหมือนกัน',
+    'รวม fill rate, lost demand และ waste จากยอดรวม ทดลองต้นทุนขาดและทิ้งหลายระดับ แล้วเลือกนโยบายตามสมมติฐานที่บันทึกไว้ แยกกรณียอดจริงจากกรณี recovered demand'
+  ],
+  run: '& $py scripts/06_simulate.py\n& $py -m pytest tests/test_inventory.py',
+  gate: 'ได้ policy_simulation.csv และกราฟเทียบของขาดกับของทิ้ง สมการสต็อกถูกทุกวันและยอดขายไม่เกิน demand ตัวเลขทั้งหมดใช้หน่วย normalized',
+  stage: 'scripts/06_simulate.py tests/test_inventory.py reports/inventory.md reports/fill_rate_vs_waste.png',
+  commit: 'Compare replenishment policies in inventory simulation'
+},
+{
+  input: 'ใช้ผล forecast และ simulation ที่ตรวจแล้ว รวมทั้งตัวอย่างสังเคราะห์สำหรับลองเดโม',
+  files: 'app.py · demo/sample.csv · README.md · reports/demo.png',
+  recipe: [
+    'สร้าง app.py ให้เปิดตัวอย่างสังเคราะห์ได้ทันที และรับผลจริงจาก data/artifacts เมื่อรัน pipeline แล้ว ให้เลือกวัน ร้าน และ SKU แสดงยอดย้อนหลัง ช่วง stockout, P50/P90 และวิธีคำนวณจำนวนสั่ง',
+    'ทดสอบกรณีปกติ กรณีไม่มี forecast และกรณี stockout ทั้งวัน ใส่คำอธิบายหน่วย normalized กับสมมติฐานสต็อกและต้นทุนในหน้าที่แสดงผล',
+    'เขียน README ให้คนอื่นรันจาก clone ใหม่ได้ ใส่คำสั่งรันตามช่วง 01–06 เครดิตข้อมูล ผลเทียบ baseline ภาพหน้าจอ และข้อจำกัด ลองติดตั้ง requirements.txt ใน environment ใหม่แล้วเปิดเดโมจากตัวอย่างก่อน push'
+  ],
+  run: '& $py -m pytest\n& $py -m streamlit run app.py',
+  gate: 'clone ใหม่แล้วเปิดเดโมได้จากตัวอย่าง มีรายงานผลจริงและคำสั่งทำซ้ำใน README ตรวจบน GitHub ว่าไฟล์โปรเจกต์อยู่ที่ root และไม่มี data ดิบ',
+  stage: 'app.py demo/sample.csv README.md reports/demo.png',
+  commit: 'Ship inventory copilot demo and portfolio documentation'
+}
+];
 const $=id=>document.getElementById(id);
+const escapeHtml=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const codeBlock=value=>'<pre tabindex="0"><code>'+escapeHtml(value)+'</code></pre>';
+const downloadStarter = `import json
+from pathlib import Path
+
+from huggingface_hub import HfApi, snapshot_download
+
+dataset_id = "Dingdong-Inc/FreshRetailNet-50K"
+root = Path(__file__).resolve().parents[1]
+raw_dir = root / "data" / "raw"
+manifest_path = raw_dir / "data_manifest.json"
+if manifest_path.exists():
+    revision = json.loads(manifest_path.read_text(encoding="utf-8"))["revision"]
+else:
+    revision = HfApi().dataset_info(dataset_id).sha
+
+snapshot_download(
+    repo_id=dataset_id, repo_type="dataset", revision=revision,
+    local_dir=raw_dir, allow_patterns="*.parquet",
+)
+files = sorted(path.relative_to(raw_dir).as_posix() for path in raw_dir.rglob("*.parquet"))
+if not files:
+    raise RuntimeError("No Parquet files downloaded. Check the dataset file list.")
+manifest = {"dataset": dataset_id, "revision": revision, "files": files}
+manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+print(json.dumps(manifest, indent=2))`;
+function renderBuildGuide(index){
+ const plan=buildPlan[index];
+ const commitCommands=`git status --short\ngit add -- ${plan.stage}\ngit diff --cached --stat\ngit diff --cached\ngit commit -m "${plan.commit}"\ngit push`;
+ const setup=index===0
+   ? '<h4>โครงสร้าง repo เมื่อทำเสร็จ</h4>'+codeBlock(repoLayout)+'<h4>ตั้งเครื่องและสร้างโฟลเดอร์</h4>'+codeBlock(plan.setup)
+   : '<p>เปิด PowerShell ที่ root ของ repo และตั้งตัวแปร Python ในหน้าต่างที่ใช้อยู่ก่อนรัน</p>'+codeBlock("$py = '.\\.venv\\Scripts\\python.exe'");
+ const starter=index===0 ? '<details><summary>โค้ดเริ่มต้นสำหรับ scripts/01_download.py</summary><p>คัดลอกลงไฟล์ แล้วเพิ่มสรุป schema จำนวนแถวและช่วงวันตามขั้นด้านบน ตัวอย่างนี้จะใช้ revision เดิมเมื่อรันซ้ำ</p>'+codeBlock(downloadStarter)+'</details>' : '';
+ return '<section class="build-guide"><h3>คู่มือสร้างงานช่วงนี้</h3><p><strong>สิ่งที่ต้องมีก่อนเริ่ม</strong> '+escapeHtml(plan.input)+'</p>'+setup+
+   '<p><strong>ไฟล์ที่ต้องเขียน</strong> '+escapeHtml(plan.files)+'</p><ol>'+plan.recipe.map(step=>'<li>'+escapeHtml(step)+'</li>').join('')+'</ol>'+
+   starter+'<h4>คำสั่งตรวจงานหลังเขียนไฟล์ข้างต้น</h4>'+codeBlock(plan.run)+
+   '<p class="guide-check"><strong>ผ่านเมื่อ</strong> '+escapeHtml(plan.gate)+'</p>'+
+   '<details><summary>จุด commit และ push เมื่อผ่านเกณฑ์</summary><p>ตรวจรายการและเนื้อหาไฟล์ที่ stage ก่อน commit แล้วจึง push ไปยัง branch ที่ใช้งาน</p>'+codeBlock(commitCommands)+'</details></section>';
+}
 const key='retail-roadmap-checklist-v1';
 let done={};
 try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved&&typeof saved==='object')done=saved}catch{}
@@ -103,6 +240,7 @@ function update(){
 }
 $('map').innerHTML=phases.map(([name,desc],i)=>'<button class="node" data-go="'+i+'"><span class="label">ช่วง '+n(i)+' · <span data-count="'+i+'"></span></span><span class="arrow" aria-hidden="true">↗</span><strong>'+name+'</strong><small>'+desc+'</small></button>').join('');
 $('steps').innerHTML=phases.map(([name],i)=>'<button data-go="'+i+'">'+n(i)+' · '+name+'</button>').join('');
+$('overviewTitle').insertAdjacentHTML('afterend','<p>ปลายทางคือเดโมที่เลือกร้านและสินค้าแล้วเห็นว่าควรสั่งเติมเท่าไร พร้อมหลักฐานว่าแต่ละนโยบายแลกของขาดกับของเหลือทิ้งอย่างไร</p><p><button class="soft" data-go="0">เริ่มคู่มือที่การจัด repo →</button></p>');
 function navigate(hash){
  if(location.hash===hash){render(true);return}
  location.hash=hash;
@@ -118,6 +256,7 @@ function render(focus=false){
  const [name,desc,stack,tasks,outputs,caveat]=phases[active];
  $('steps').querySelectorAll('button').forEach((b,i)=>{b.removeAttribute('aria-current');if(i===active)b.setAttribute('aria-current','step')});
  $('panel').innerHTML='<div class="label">ช่วง '+n(active)+' / 06 · <span data-count="'+active+'"></span></div><h2 id="stepTitle" tabindex="-1">'+name+'</h2><p class="intro">'+desc+'</p><div class="chips" aria-label="เครื่องมือ">'+stack.split(' · ').map(s=>'<span class="chip">'+s+'</span>').join('')+'</div><h3>ลงมือทำทีละข้อ</h3>'+tasks.map(([title,body],i)=>{const id=active+'-'+i;const [how,check]=walkthrough[active][i];return '<div class="task"><input type="checkbox" id="task-'+id+'" data-task="'+id+'" aria-label="ทำเสร็จ: '+title+'" '+(done[id]===true?'checked':'')+'><div><label for="task-'+id+'"><strong>'+(i+1)+'. '+title+'</strong></label><small>'+body+'</small><p class="guide-text"><strong>ทำอย่างไร</strong> '+how+'</p><p class="guide-check">'+check+'</p></div></div>'}).join('')+'<div class="outputs"><strong>สิ่งที่ต้องส่งมอบ</strong><ul>'+outputs.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div class="note"><strong>จุดที่ต้องตรวจ</strong><p>'+caveat+'</p></div><div class="pager"><button class="soft" data-go="'+(active-1)+'" '+(active===0?'disabled':'')+'>← ช่วงก่อนหน้า</button><button class="soft" '+(active===5?'data-overview':'data-go="'+(active+1)+'"')+'>'+(active===5?'กลับภาพรวม':'ช่วงถัดไป')+' →</button></div>';
+ $('panel').querySelector('.chips').insertAdjacentHTML('afterend',renderBuildGuide(active));
  }
  update();
  if(focus)$(guide?'stepTitle':'overviewTitle').focus();
