@@ -41,4 +41,46 @@
 | `data/raw/data/train.parquet` | 2024-03-28 ถึง 2024-06-25 | 4,500,000 |
 | `data/raw/data/eval.parquet` | 2024-06-26 ถึง 2024-07-02 | 350,000 |
 
+## ข้อมูลหลัง Preprocess
+
+[Scripts/prepare.py](Scripts/prepare.py) รวมข้อมูล raw ทั้งสองชุดและบันทึกที่ `data/processed/` คอลัมน์ `split` เก็บค่า `train` หรือ `eval` ตามไฟล์ต้นทาง ช่วงวันที่ของแต่ละชุดตามตารางข้างบน ชนิดข้อมูลในตารางใช้ชื่อแบบ Polars
+
+| ไฟล์ | หน่วยของ 1 แถว | จำนวนแถว |
+|---|---|---:|
+| `data/processed/daily.parquet` | ร้าน × สินค้า × วัน | 4,850,000 |
+| `data/processed/hourly.parquet` | ร้าน × สินค้า × วัน × ชั่วโมง | 116,400,000 |
+
+### daily.parquet
+
+คีย์คือ `store_id` + `product_id` + `dt` เก็บคอลัมน์รายวันเดิมตามตาราง raw ยกเว้น `hours_sale` และ `hours_stock_status` ที่แยกไปอยู่ในไฟล์รายชั่วโมง `sale_amount` ยังเป็นยอดขายรวม 24 ชั่วโมง
+
+| คอลัมน์ที่เพิ่มหรือเปลี่ยน | ชนิดข้อมูล | ความหมาย |
+|---|---|---|
+| `dt` | `Date` | วันที่ขาย แปลงจากข้อความใน raw |
+| `split` | `String` | ชุดข้อมูลต้นทาง `train` หรือ `eval` |
+| `has_24_hours` | `Boolean` | ลิสต์ยอดขายและสถานะสต็อกมี 24 ค่าทั้งคู่ |
+| `has_known_hourly_sales` | `Boolean` | ยอดขายรายชั่วโมงทุกค่าเป็นตัวเลขจำกัด |
+| `has_known_hourly_stock` | `Boolean` | สถานะสต็อกรายชั่วโมงทุกค่าเป็น `0` หรือ `1` |
+| `hourly_sales_match_daily` | `Boolean` | ผลรวมยอดขายรายชั่วโมงต่างจาก `sale_amount` ไม่เกิน `1e-6` |
+| `hourly_stock_matches_daily` | `Boolean` | จำนวนชั่วโมงที่สินค้าหมดในช่วง 06:00–21:59 ตรงกับ `stock_hour6_22_cnt` |
+| `is_complete_day` | `Boolean` | ผ่านการตรวจทั้ง 5 ข้อข้างบน |
+
+### hourly.parquet
+
+คีย์คือ `store_id` + `product_id` + `dt` + `hour` แตกเฉพาะวันที่มีลิสต์ครบ 24 ค่าทั้งคู่ โดยจับยอดขายกับสถานะสต็อกที่ index เดียวกัน วันใดผ่านแค่การตรวจความยาวก็ยังปรากฏได้ ให้ใช้ `is_complete_day` ตรวจว่าผ่านครบทุกข้อหรือไม่
+
+| คอลัมน์ | ชนิดข้อมูล | ความหมาย |
+|---|---|---|
+| `store_id`, `product_id` | `Int64` | รหัสร้านและสินค้า |
+| `dt` | `Date` | วันที่ขาย |
+| `split` | `String` | ชุดข้อมูลต้นทาง `train` หรือ `eval` |
+| `third_category_id` | `Int64` | รหัสหมวดหมู่สินค้าระดับ 3 |
+| `is_complete_day` | `Boolean` | ผลตรวจคุณภาพของวันเดียวกันจากตารางรายวัน |
+| `hourly_sales` | `Float64` | ยอดขายที่บันทึกในชั่วโมงนั้น จาก `hours_sale` |
+| `stock_status` | `Int64` | สถานะจาก `hours_stock_status` โดย `1` = หมด และ `0` = มีสินค้า |
+| `hour` | `UInt8` | ชั่วโมง 0–23 เช่น `14` คือ 14:00–14:59 |
+| `is_stockout` | `Boolean` | `true` เมื่อสินค้าหมด, `false` เมื่อมีสินค้า, `null` เมื่อสถานะหายหรืออยู่นอกช่วง 0–1 |
+
+สำหรับ demand recovery ใช้ `hourly.parquet` โดยเลือก `hour` 6–21 และ `is_complete_day = true` ค่า `hourly_sales` ยังเป็นยอดขายที่บันทึกก่อนประมาณ demand ที่หายไป
+
 [แหล่งข้อมูล FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) · [Notebook สำหรับสำรวจข้อมูล](notebooks/EDA.ipynb)
