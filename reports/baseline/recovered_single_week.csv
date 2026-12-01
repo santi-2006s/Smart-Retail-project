@@ -1,2 +1,0 @@
-val_start,val_end,rows_total,rows_scored,coverage_pct,baseline_mae,recovery_mae,mae_difference,improvement_pct
-2024-06-13,2024-06-19,350000,350000,100.0,0.4628703885714286,0.4596325314285714,-0.003237857142857181,0.6995170187598911

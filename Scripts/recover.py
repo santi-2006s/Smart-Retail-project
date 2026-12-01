@@ -1,36 +1,115 @@
+import argparse
 from datetime import date, timedelta
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 DAILY_KEYS = ["store_id", "product_id", "dt"]
 PROFILE_KEYS = ["store_id", "product_id", "weekday", "hour"]
+METHODS = ("median", "mean", "adjusted_mean", "em")
 
 
 def read_data(freq):
     return pl.scan_parquet(PROCESSED_DIR / f"{freq}.parquet")
 
 
-def recover_week(hourly, daily, week_start, week_end):
-    in_target_week = (pl.col("dt") >= week_start) & (pl.col("dt") < week_end)
-
-    history = hourly.filter(
-        (pl.col("dt") < week_start) & ~pl.col("is_stockout")
-    )
-    profiles = history.group_by(PROFILE_KEYS).agg(
-        pl.col("hourly_sales").median().alias("median_sales"),
-    )
-
-    stockout = (
-        hourly.filter(in_target_week & pl.col("is_stockout"))
-        .join(profiles, on=PROFILE_KEYS, how="left")
-        .with_columns(
-            (pl.col("median_sales") - pl.col("hourly_sales"))
-            .clip(lower_bound=0)
-            .alias("estimated_lost_sales")
+def fit_em_profiles(history):
+    # Exponential demand with right censoring at observed stockout sales.
+    stats = (
+        history.group_by(PROFILE_KEYS)
+        .agg(
+            pl.len().alias("hours"),
+            (~pl.col("is_stockout")).sum().alias("observed_hours"),
+            pl.col("is_stockout").sum().alias("censored_hours"),
+            pl.col("hourly_sales").sum().alias("sales_sum"),
         )
+        .filter(pl.col("observed_hours") > 0)
+        .collect(engine="streaming")
+    )
+    sales = stats["sales_sum"].to_numpy()
+    hours = stats["hours"].to_numpy()
+    censored = stats["censored_hours"].to_numpy()
+    mean = sales / hours
+    for _ in range(1000):
+        # E-step: E[demand | demand >= sales] = sales + mean.
+        # M-step: mean of observed and expected censored demand.
+        updated = (sales + censored * mean) / hours
+        if np.allclose(updated, mean, rtol=1e-8, atol=1e-10):
+            mean = updated
+            break
+        mean = updated
+    else:
+        raise RuntimeError("EM did not converge within 1000 iterations.")
+    return stats.select(PROFILE_KEYS).with_columns(pl.Series("em_mean", mean)).lazy()
+
+
+def estimate_stockout_hours(history, target, methods=METHODS):
+    profile_stats = []
+    if "median" in methods:
+        profile_stats.append(pl.col("hourly_sales").median().alias("median"))
+    if "mean" in methods or "adjusted_mean" in methods:
+        profile_stats.append(pl.col("hourly_sales").mean().alias("mean"))
+
+    profiles = history.filter(~pl.col("is_stockout")).group_by(PROFILE_KEYS).agg(
+        profile_stats
+    )
+
+    if "em" in methods:
+        profiles = profiles.join(fit_em_profiles(history), on=PROFILE_KEYS, how="full", coalesce=True)
+
+    stockout = target.filter(pl.col("is_stockout")).join(
+        profiles, on=PROFILE_KEYS, how="left"
+    )
+    if "em" in methods:
+        stockout = stockout.with_columns(
+            (pl.col("em_mean") + pl.col("hourly_sales").fill_null(0)).alias("em")
+        )
+    if "adjusted_mean" not in methods:
+        return stockout
+
+    # Use in-stock sales before the first stockout to adjust the mean.
+    first_stockout = target.filter(pl.col("is_stockout")).group_by(DAILY_KEYS).agg(
+        pl.col("hour").min().alias("first_stockout")
+    )
+    scales = (
+        target.join(first_stockout, on=DAILY_KEYS, how="inner")
+        .filter(pl.col("hour") < pl.col("first_stockout"))
+        .join(profiles.select(*PROFILE_KEYS, "mean"), on=PROFILE_KEYS, how="inner")
+        .filter(pl.col("mean").is_not_null())
+        .group_by(DAILY_KEYS)
+        .agg(
+            pl.len().alias("observed_hours"),
+            pl.col("hourly_sales").sum().alias("observed_before"),
+            pl.col("mean").sum().alias("expected_before"),
+        )
+        .select(
+            *DAILY_KEYS,
+            pl.when((pl.col("observed_hours") >= 2) & (pl.col("expected_before") >= 1))
+            .then((pl.col("observed_before") / pl.col("expected_before")).clip(0.25, 4))
+            .otherwise(1.0)
+            .alias("scale"),
+        )
+    )
+    return stockout.join(scales, on=DAILY_KEYS, how="left").with_columns(
+        (pl.col("mean") * pl.col("scale").fill_null(1)).alias("adjusted_mean")
+    )
+
+
+def recover_week(hourly, daily, week_start, week_end, method="median"):
+    if method not in METHODS:
+        raise ValueError(f"Unknown recovery method: {method}. Choose from {METHODS}.")
+
+    in_target_week = (pl.col("dt") >= week_start) & (pl.col("dt") < week_end)
+    history = hourly.filter(pl.col("dt") < week_start)
+    target = hourly.filter(in_target_week)
+
+    stockout = estimate_stockout_hours(history, target, methods=(method,)).with_columns(
+        (pl.col(method) - pl.col("hourly_sales"))
+        .clip(lower_bound=0)
+        .alias("estimated_lost_sales")
     )
 
     daily_losses = stockout.group_by(DAILY_KEYS).agg(
@@ -58,6 +137,10 @@ def recover_week(hourly, daily, week_start, week_end):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Recover weekly demand from stockout hours.")
+    parser.add_argument("--method", choices=METHODS, default="median")
+    method = parser.parse_args().method
+
     complete_train = (pl.col("split") == "train") & pl.col("is_complete_day")
     hourly = (
         read_data("hourly")
@@ -90,7 +173,9 @@ def main():
 
 
     for week_start, week_end in weeks:
-        recovered = recover_week(hourly, daily, week_start, week_end)
+        recovered = recover_week(
+            hourly, daily, week_start, week_end, method=method
+        ).collect(engine="streaming")
         summary = recovered.select(
             pl.col("dt").min().alias("first_date"),
             pl.col("dt").max().alias("last_date"),
@@ -109,12 +194,13 @@ def main():
                 * 100
             ).alias("unscored_pct"),
                     )
-        print(summary.collect(engine="streaming"))
+        print(summary)
 
         
         # Save daily demand estimates for this week.
-        output_path = PROCESSED_DIR / f"recovered_{week_start}.parquet"
-        recovered.sink_parquet(output_path)
+        output_path = PROCESSED_DIR / method / f"recovered_{week_start}.parquet"
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        recovered.write_parquet(output_path)
 
 
 if __name__ == "__main__":

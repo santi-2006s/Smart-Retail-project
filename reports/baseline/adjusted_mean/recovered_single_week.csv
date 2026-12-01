@@ -1,0 +1,2 @@
+val_start,val_end,rows_total,rows_scored,coverage_pct,actual_sales_sum,baseline_mae,recovery_mae,mae_difference,mae_change_pct,improvement_pct,baseline_wape_pct,recovery_wape_pct,wape_difference_pct
+2024-06-13,2024-06-19,350000,350000,100.0,379186.525,0.4628703885714286,0.4849878730768132,0.022117484505384588,4.778332131732703,-4.778332131732703,42.724259782174485,44.765766815391075,2.0415070332165897

@@ -1,0 +1,2 @@
+val_start,val_end,rows_total,rows_scored,coverage_pct,mae,wape_pct
+2024-06-13,2024-06-19,350000,350000,100.0,0.4628703885714286,42.724259782174485
