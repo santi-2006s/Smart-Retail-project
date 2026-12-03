@@ -1,0 +1,115 @@
+{
+  "pairs": 50000,
+  "recovery_method": "median",
+  "observed_features": [
+    "discount",
+    "holiday_flag",
+    "activity_flag",
+    "precpt",
+    "avg_temperature",
+    "avg_humidity",
+    "avg_wind_level",
+    "weekday",
+    "day_of_month",
+    "city_id",
+    "store_id",
+    "product_id",
+    "management_group_id",
+    "first_category_id",
+    "second_category_id",
+    "third_category_id",
+    "lag_1",
+    "lag_2",
+    "lag_7",
+    "lag_14",
+    "lag_21",
+    "lag_28",
+    "stock_lag_1",
+    "stock_lag_7",
+    "stock_lag_14",
+    "obs_roll_mean_7",
+    "obs_roll_mean_14",
+    "obs_roll_mean_28",
+    "obs_roll_std_7",
+    "obs_roll_std_28",
+    "obs_zero_rate_14",
+    "stock_roll_mean_7",
+    "stock_roll_mean_28",
+    "instock_roll_mean_28",
+    "same_weekday_obs_mean_4w"
+  ],
+  "recovered_history_features": [
+    "rec_lag_1",
+    "rec_lag_7",
+    "rec_lag_14",
+    "rec_roll_mean_7",
+    "rec_roll_mean_28",
+    "same_weekday_rec_mean_4w"
+  ],
+  "categorical_features": [
+    "weekday",
+    "city_id",
+    "store_id",
+    "product_id",
+    "management_group_id",
+    "first_category_id",
+    "second_category_id",
+    "third_category_id"
+  ],
+  "lightgbm_params": {
+    "objective": "regression_l1",
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "cat_smooth": 10.0,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+  },
+  "arms": {
+    "A": {
+      "alpha": 0.0,
+      "recovered_history": false,
+      "model_name": "lgbm_upgraded_observed"
+    },
+    "B": {
+      "alpha": 0.5,
+      "recovered_history": false,
+      "model_name": "lgbm_upgraded_observed_history_median_a0.5"
+    },
+    "C": {
+      "alpha": 0.0,
+      "recovered_history": true,
+      "model_name": "lgbm_upgraded_median_history_observed_target"
+    },
+    "D": {
+      "alpha": 0.5,
+      "recovered_history": true,
+      "model_name": "lgbm_upgraded_median_a0.5"
+    }
+  },
+  "train_start": "2024-04-25",
+  "splits": {
+    "val_2024-06-19": {
+      "train_end_exclusive": "2024-06-19",
+      "eval_start": "2024-06-19",
+      "eval_end_exclusive": "2024-06-26"
+    },
+    "test_eval": {
+      "train_end_exclusive": "2024-06-26",
+      "eval_start": "2024-06-26",
+      "eval_end_exclusive": "2024-07-03"
+    }
+  },
+  "scoring_target": "sale_amount",
+  "no_stockout_filter": "stock_hour6_22_cnt == 0",
+  "reference_metrics": "reports/modeling/upgraded/metrics.csv",
+  "reproduction_reported_digits": {
+    "mae": 6,
+    "wape_pct": 2
+  }
+}

@@ -2,6 +2,19 @@
 
 Smart Retail explores next-day demand forecasting for grocery replenishment at the store–product level. When an item goes out of stock, its recorded sales can understate demand. The project estimates lost sales and compares forecasts trained on observed sales with forecasts trained on recovered demand.
 
+## Does adjusting the training target improve forecasts?
+
+**Yes. With the same LightGBM features, adjusting the training target reduced test MAE by 2.76% and WAPE from 28.51% to 27.72%** on 206,562 store–product–days with no recorded stockouts during monitored hours. The adjusted target adds half the lost sales estimated by median recovery to observed sales. Both models were scored against observed sales.
+
+| Change from the observed-sales model | Test group | MAE reduction | WAPE before → after |
+| --- | --- | ---: | ---: |
+| Adjust target only (A → B) | All 350,000 rows | 1.32% | 31.93% → 31.51% |
+| Adjust target only (A → B) | No recorded stockouts | 2.76% | 28.51% → 27.72% |
+| Adjust target and add recovered-demand history (A → D) | All 350,000 rows | 2.26% | 31.93% → 31.21% |
+| Adjust target and add recovered-demand history (A → D) | No recorded stockouts | 4.05% | 28.51% → 27.35% |
+
+When both models already used recovered-demand history (C → D), adjusting the target reduced test MAE by 2.57% on days with no recorded stockouts. [Full validation and test results](reports/modeling/target_ablation/README.md)
+
 ## Current progress
 
 - **Data ingestion** downloads the official train and evaluation Parquet files from [FreshRetailNet-50K by Dingdong-Inc](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K).
@@ -10,7 +23,7 @@ Smart Retail explores next-day demand forecasting for grocery replenishment at t
 - **Preprocessing** creates daily (`4,850,000` rows) and hourly (`116,400,000` rows) Parquet files and flags incomplete days.
 - **Demand recovery** compares four causal hourly estimators (`median`, `mean`, `adjusted_mean`, and right-censored exponential `em`) grouped by store, product, weekday, and hour. Each weekly run uses history strictly before that week.
 - **Simulated stockout benchmark (June 19–25, 2024, 2,000 pairs)** masks real in-stock hours to measure hourly MAE and total bias: `median` achieved the lowest hourly MAE (`0.0550`, `-43.73%` bias), while `adjusted_mean` (`0.0644`, `-1.87%` bias) and `em` (`0.0665`, `+1.86%` bias) tracked total volume more closely.
-- **Seasonal naïve comparison** compares 7-day lags of observed sales and recovered demand across all four recovery methods. Only `median` consistently improved MAE and WAPE over observed lags:
+- **Seasonal naïve comparison** compares 7-day lags of observed sales and recovered demand across all four recovery methods. Median recovery improved forecasts on days without recorded stockouts in both splits. Its overall effect varied by split.
   - **Multi-week validation (May 2–June 25, 2024, 2,750,000 rows)**: `median` moved MAE from `0.460983` to `0.461076` (`+0.02%`, WAPE `43.42% -> 43.42%`) overall and from `0.443714` to `0.432564` (`-2.51%`, WAPE `43.08% -> 42.00%`) on days without recorded stockouts, while `mean`, `adjusted_mean`, and `em` increased overall MAE by `3.09%–5.23%`.
   - **Official evaluation split (June 26–July 2, 2024, 350,000 rows)**: `median` reduced MAE from `0.499071` to `0.490301` (`-1.76%`, WAPE `41.83% -> 41.10%`) overall and from `0.481350` to `0.458421` (`-4.76%`, WAPE `38.91% -> 37.06%`) on no-stockout days.
 - **Full-cohort LightGBM evaluation (`eval.parquet`, June 26–July 2, 2024)** expands modeling from the initial 200-pair pilot to all **50,000** store–product pairs (**350,000** scored rows). Adding recovery-aware lags, rolling/in-stock baselines, calendar/promotion/weather features, and category IDs improves both observed and recovered models and unlocks consistent gains from demand recovery across both evaluation groups (`alpha = 0.5` shown below):
@@ -26,7 +39,7 @@ Smart Retail explores next-day demand forecasting for grocery replenishment at t
 | LightGBM upgraded (observed) | No recorded stockouts | 206,562 | 0.3527 | 28.51% | -26.73% | 0.00% |
 | **LightGBM upgraded (`median`, `alpha=0.5`)** | **No recorded stockouts** | **206,562** | **0.3384** | **27.35%** | **-29.70%** | **-4.05%** |
 
-All experiments score against observed sales. The no-stockout group uses records from 06:00 to 21:59, when stock status is available. Weather covariates in the upgraded evaluation use the daily values recorded in `eval.parquet` alongside known calendar/discount features.
+All experiments score against observed sales. Each forecast covers a full day. The no-stockout group includes days with no recorded stockout between 06:00 and 21:59. Forecasts for later test days use sales observed on earlier days of the test week. Weather covariates in the upgraded evaluation use the daily values recorded in `eval.parquet` alongside known calendar/discount features.
 
 | Official split | Rows | Date range |
 | --- | ---: | --- |
@@ -42,10 +55,14 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe Scripts/download.py
 .\.venv\Scripts\python.exe Scripts/prepare.py
-.\.venv\Scripts\python.exe Scripts/recover.py --method median
+foreach ($method in 'median', 'mean', 'adjusted_mean', 'em') {
+    .\.venv\Scripts\python.exe Scripts/recover.py --method $method
+    if ($LASTEXITCODE -ne 0) { throw "Recovery failed for $method" }
+}
 .\.venv\Scripts\python.exe Scripts/evaluate_recovery_methods.py
 .\.venv\Scripts\python.exe Scripts/evaluate_seasonal_test.py
 .\.venv\Scripts\python.exe Scripts/evaluate_upgraded_modeling.py
+.\.venv\Scripts\python.exe Scripts/evaluate_upgraded_modeling.py --target-ablation
 .\.venv\Scripts\python.exe -m pytest
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
