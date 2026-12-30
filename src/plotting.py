@@ -52,8 +52,8 @@ def save_model_comparison_svg(metrics_df: pd.DataFrame, out_path: Path) -> None:
         ("lgbm_upgraded_median_a0.5", "LightGBM Upgraded (Recovered, D)"),
     ]
     test_df = metrics_df[metrics_df["split"] == "test_eval"]
-    w, h = 860, 440
-    left, right, top, bottom = 250, 70, 96, 56
+    w, h = 860, 448
+    left, right, top, bottom = 250, 70, 106, 56
     plot_w = w - left - right
     plot_h = h - top - bottom
 
@@ -116,8 +116,8 @@ def save_alpha_tradeoff_svg(metrics_df: pd.DataFrame, out_path: Path) -> None:
         & (metrics_df["recovery_method"].isin(["none", "median"]))
     ].copy()
     alphas = [0.0, 0.25, 0.5, 1.0]
-    w, h = 860, 400
-    left, right, top, bottom = 74, 46, 98, 58
+    w, h = 860, 430
+    left, right, top, bottom = 74, 46, 126, 58
     panel_gap = 68
     panel_w = (w - left - right - panel_gap) / 2
     plot_h = h - top - bottom
@@ -128,14 +128,14 @@ def save_alpha_tradeoff_svg(metrics_df: pd.DataFrame, out_path: Path) -> None:
         "Median recovery target blending: y_train = sale_amount + alpha * estimated_lost_sales (test_eval)",
     )
 
-    # Legend
-    lines.append(f'  <line x1="{left}" y1="78" x2="{left + 20}" y2="78" stroke="{COLOR_BASE}" stroke-width="3"/>')
-    lines.append(f'  <text x="{left + 26}" y="82" font-family="{FONT_STACK}" font-size="11.5" fill="{TEXT_PRIMARY}">All days</text>')
-    lines.append(f'  <line x1="{left + 100}" y1="78" x2="{left + 120}" y2="78" stroke="{COLOR_CAND}" stroke-width="3"/>')
-    lines.append(f'  <text x="{left + 126}" y="82" font-family="{FONT_STACK}" font-size="11.5" fill="{TEXT_PRIMARY}">No recorded stockouts</text>')
+    # Legend (clearly above panel titles)
+    lines.append(f'  <line x1="{left}" y1="80" x2="{left + 20}" y2="80" stroke="{COLOR_BASE}" stroke-width="3"/>')
+    lines.append(f'  <text x="{left + 26}" y="84" font-family="{FONT_STACK}" font-size="11.5" fill="{TEXT_PRIMARY}">All days</text>')
+    lines.append(f'  <line x1="{left + 100}" y1="80" x2="{left + 120}" y2="80" stroke="{COLOR_CAND}" stroke-width="3"/>')
+    lines.append(f'  <text x="{left + 126}" y="84" font-family="{FONT_STACK}" font-size="11.5" fill="{TEXT_PRIMARY}">No recorded stockouts</text>')
 
     def draw_panel(x0: float, metric_col: str, panel_title: str, ymin: float, ymax: float, fmt: str, zero_line: bool = False):
-        lines.append(f'  <text x="{x0}" y="{top - 10}" font-family="{FONT_STACK}" font-size="13" font-weight="700" fill="{TEXT_PRIMARY}">{escape(panel_title)}</text>')
+        lines.append(f'  <text x="{x0}" y="{top - 16}" font-family="{FONT_STACK}" font-size="13" font-weight="700" fill="{TEXT_PRIMARY}">{escape(panel_title)}</text>')
         for frac in np.linspace(0, 1, 5):
             yv = ymin + frac * (ymax - ymin)
             yp = top + plot_h - frac * plot_h
@@ -175,8 +175,8 @@ def save_alpha_tradeoff_svg(metrics_df: pd.DataFrame, out_path: Path) -> None:
 
 def save_business_cost_svg(cost_df: pd.DataFrame, out_path: Path) -> None:
     """Plot Asymmetric Inventory Cost Reduction (%) across Stockout:Overstock cost ratios."""
-    w, h = 860, 410
-    left, right, top, bottom = 74, 42, 98, 62
+    w, h = 860, 420
+    left, right, top, bottom = 74, 42, 108, 62
     plot_w = w - left - right
     plot_h = h - top - bottom
 
@@ -233,21 +233,27 @@ def save_horizon_and_stockout_svg(
     out_path: Path,
 ) -> None:
     """Two-panel diagnostic chart: MAE by horizon day & % MAE reduction by historical stockout tier."""
-    w, h = 900, 420
-    left, right, top, bottom = 68, 36, 98, 62
+    w, h = 900, 450
+    left, right, top, bottom = 68, 36, 126, 62
     gap = 72
     panel_w = (w - left - right - gap) / 2
     plot_h = h - top - bottom
 
     lines = _svg_header(
         w, h,
-        "Gains hold across all 7 test days and are largest on frequently stocked-out SKUs",
+        "Gains hold across 6 of 7 test days and peak on frequently stocked-out SKUs",
         "Diagnostic breakdown on test_eval (no recorded stockouts): Arm D (Recovered) vs Arm A (Observed)",
     )
 
-    # Left panel: Horizon Day 1..7 MAE
+    # Legend clearly above panel titles
     x0 = left
-    lines.append(f'  <text x="{x0}" y="{top - 12}" font-family="{FONT_STACK}" font-size="13" font-weight="700" fill="{TEXT_PRIMARY}">MAE by Forecast Horizon (Day 1-7)</text>')
+    lines.append(f'  <line x1="{x0}" y1="80" x2="{x0 + 18}" y2="80" stroke="{COLOR_BASE}" stroke-width="3"/>')
+    lines.append(f'  <text x="{x0 + 24}" y="84" font-family="{FONT_STACK}" font-size="11.5" fill="{TEXT_PRIMARY}">Observed (A)</text>')
+    lines.append(f'  <line x1="{x0 + 122}" y1="80" x2="{x0 + 140}" y2="80" stroke="{COLOR_CAND}" stroke-width="3"/>')
+    lines.append(f'  <text x="{x0 + 146}" y="84" font-family="{FONT_STACK}" font-size="11.5" fill="{TEXT_PRIMARY}">Recovered (D)</text>')
+
+    # Left panel: Horizon Day 1..7 MAE
+    lines.append(f'  <text x="{x0}" y="{top - 16}" font-family="{FONT_STACK}" font-size="13" font-weight="700" fill="{TEXT_PRIMARY}">MAE by Forecast Horizon (Day 1-7)</text>')
     vals = np.concatenate([horizon_df["baseline_mae"].to_numpy(), horizon_df["candidate_mae"].to_numpy()])
     ymin = max(0.0, float(vals.min()) - 0.03)
     ymax = float(vals.max()) + 0.03
@@ -272,15 +278,9 @@ def save_horizon_and_stockout_svg(
         for xp, yp in pts:
             lines.append(f'  <circle cx="{xp:.1f}" cy="{yp:.1f}" r="4" fill="{color}" stroke="#FFF" stroke-width="1.2"/>')
 
-    # Legend for left panel
-    lines.append(f'  <line x1="{x0}" y1="76" x2="{x0 + 18}" y2="76" stroke="{COLOR_BASE}" stroke-width="3"/>')
-    lines.append(f'  <text x="{x0 + 24}" y="80" font-family="{FONT_STACK}" font-size="11" fill="{TEXT_PRIMARY}">Observed (A)</text>')
-    lines.append(f'  <line x1="{x0 + 118}" y1="76" x2="{x0 + 136}" y2="76" stroke="{COLOR_CAND}" stroke-width="3"/>')
-    lines.append(f'  <text x="{x0 + 142}" y="80" font-family="{FONT_STACK}" font-size="11" fill="{TEXT_PRIMARY}">Recovered (D)</text>')
-
     # Right panel: MAE Reduction (%) by Historical 28d Stockout Tier
     x1 = left + panel_w + gap
-    lines.append(f'  <text x="{x1}" y="{top - 12}" font-family="{FONT_STACK}" font-size="13" font-weight="700" fill="{TEXT_PRIMARY}">MAE Reduction (%) by 28d Stockout History</text>')
+    lines.append(f'  <text x="{x1}" y="{top - 16}" font-family="{FONT_STACK}" font-size="13" font-weight="700" fill="{TEXT_PRIMARY}">MAE Reduction (%) by 28d Stockout History</text>')
     red = (-stockout_df["mae_change_pct"]).to_numpy()
     rmax = max(float(red.max()) * 1.25, 6.0)
     rmin = min(0.0, float(red.min()) * 1.2)
@@ -315,8 +315,8 @@ def save_feature_importance_and_drift_svg(
     out_path: Path,
 ) -> None:
     """Two-panel chart: Top 10 LightGBM gain importance (Arm D) and PSI drift monitor."""
-    w, h = 920, 440
-    left, right, top, bottom = 185, 36, 94, 54
+    w, h = 920, 452
+    left, right, top, bottom = 185, 36, 104, 54
     gap = 185
     panel_w = (w - left - right - gap) / 2
     plot_h = h - top - bottom

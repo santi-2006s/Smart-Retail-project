@@ -1,78 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Alpha = 0.5 balances MAE reduction and bias without over-forecasting">
-  <rect width="860" height="400" fill="#FFFFFF" rx="8"/>
-  <rect x="0.5" y="0.5" width="859" height="399" fill="none" stroke="#CBD5E1" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="430" viewBox="0 0 860 430" role="img" aria-label="Alpha = 0.5 balances MAE reduction and bias without over-forecasting">
+  <rect width="860" height="430" fill="#FFFFFF" rx="8"/>
+  <rect x="0.5" y="0.5" width="859" height="429" fill="none" stroke="#CBD5E1" rx="8"/>
   <text x="32" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F172A">Alpha = 0.5 balances MAE reduction and bias without over-forecasting</text>
   <text x="32" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#475569">Median recovery target blending: y_train = sale_amount + alpha * estimated_lost_sales (test_eval)</text>
-  <line x1="74" y1="78" x2="94" y2="78" stroke="#3B82F6" stroke-width="3"/>
-  <text x="100" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">All days</text>
-  <line x1="174" y1="78" x2="194" y2="78" stroke="#0F766E" stroke-width="3"/>
-  <text x="200" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">No recorded stockouts</text>
-  <text x="74" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Test MAE (lower is better)</text>
-  <line x1="74.0" y1="342.0" x2="410.0" y2="342.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="66.0" y="346.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.320</text>
-  <line x1="74.0" y1="281.0" x2="410.0" y2="281.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="66.0" y="285.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.338</text>
-  <line x1="74.0" y1="220.0" x2="410.0" y2="220.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="66.0" y="224.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.355</text>
-  <line x1="74.0" y1="159.0" x2="410.0" y2="159.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="66.0" y="163.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.372</text>
-  <line x1="74.0" y1="98.0" x2="410.0" y2="98.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="66.0" y="102.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.390</text>
-  <text x="74.0" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0</text>
-  <text x="186.0" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0.25</text>
-  <text x="298.0" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0.5</text>
-  <text x="410.0" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=1</text>
-  <polyline fill="none" stroke="#3B82F6" stroke-width="2.5" points="74.0,129.6 186.0,155.8 298.0,159.7 410.0,147.5"/>
-  <circle cx="74.0" cy="129.6" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
-  <text x="74.0" y="119.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">0.381</text>
-  <circle cx="186.0" cy="155.8" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
-  <text x="186.0" y="145.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">0.373</text>
-  <circle cx="298.0" cy="159.7" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
-  <text x="298.0" y="149.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">0.372</text>
-  <circle cx="410.0" cy="147.5" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
-  <text x="410.0" y="137.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">0.376</text>
-  <polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="74.0,228.1 186.0,265.3 298.0,277.8 410.0,296.6"/>
-  <circle cx="74.0" cy="228.1" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
-  <text x="74.0" y="244.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">0.353</text>
-  <circle cx="186.0" cy="265.3" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
-  <text x="186.0" y="281.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">0.342</text>
-  <circle cx="298.0" cy="277.8" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
-  <text x="298.0" y="293.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">0.338</text>
-  <circle cx="410.0" cy="296.6" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
-  <text x="410.0" y="312.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">0.333</text>
-  <text x="478.0" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Test Bias % (0% = unbiased)</text>
-  <line x1="478.0" y1="342.0" x2="814.0" y2="342.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="470.0" y="346.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">-12.0%</text>
-  <line x1="478.0" y1="281.0" x2="814.0" y2="281.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="470.0" y="285.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">-8.0%</text>
-  <line x1="478.0" y1="220.0" x2="814.0" y2="220.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="470.0" y="224.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">-4.0%</text>
-  <line x1="478.0" y1="159.0" x2="814.0" y2="159.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="470.0" y="163.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">+0.0%</text>
-  <line x1="478.0" y1="98.0" x2="814.0" y2="98.0" stroke="#E2E8F0" stroke-width="1"/>
-  <text x="470.0" y="102.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">+4.0%</text>
-  <line x1="478.0" y1="159.0" x2="814.0" y2="159.0" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
-  <text x="478.0" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0</text>
-  <text x="590.0" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0.25</text>
-  <text x="702.0" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0.5</text>
-  <text x="814.0" y="362" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=1</text>
-  <polyline fill="none" stroke="#3B82F6" stroke-width="2.5" points="478.0,278.9 590.0,230.2 702.0,199.6 814.0,125.2"/>
-  <circle cx="478.0" cy="278.9" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
-  <text x="478.0" y="268.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">-7.9%</text>
-  <circle cx="590.0" cy="230.2" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
-  <text x="590.0" y="220.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">-4.7%</text>
-  <circle cx="702.0" cy="199.6" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
-  <text x="702.0" y="189.6" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">-2.7%</text>
-  <circle cx="814.0" cy="125.2" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
-  <text x="814.0" y="115.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">+2.2%</text>
-  <polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="478.0,312.0 590.0,272.9 702.0,249.9 814.0,196.2"/>
-  <circle cx="478.0" cy="312.0" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
-  <text x="478.0" y="328.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">-10.0%</text>
-  <circle cx="590.0" cy="272.9" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
-  <text x="590.0" y="288.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">-7.5%</text>
-  <circle cx="702.0" cy="249.9" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
-  <text x="702.0" y="265.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">-6.0%</text>
-  <circle cx="814.0" cy="196.2" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
-  <text x="814.0" y="212.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">-2.4%</text>
-  <text x="32" y="386" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Source: reports/modeling/upgraded/metrics.csv | Alpha=1.0 shifts all-days bias positive (+2.2%).</text>
+  <line x1="74" y1="80" x2="94" y2="80" stroke="#3B82F6" stroke-width="3"/>
+  <text x="100" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">All days</text>
+  <line x1="174" y1="80" x2="194" y2="80" stroke="#0F766E" stroke-width="3"/>
+  <text x="200" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#0F172A">No recorded stockouts</text>
+  <text x="74" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Test MAE (lower is better)</text>
+  <line x1="74.0" y1="372.0" x2="410.0" y2="372.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="376.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.320</text>
+  <line x1="74.0" y1="310.5" x2="410.0" y2="310.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="314.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.338</text>
+  <line x1="74.0" y1="249.0" x2="410.0" y2="249.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="253.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.355</text>
+  <line x1="74.0" y1="187.5" x2="410.0" y2="187.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="191.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.372</text>
+  <line x1="74.0" y1="126.0" x2="410.0" y2="126.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="66.0" y="130.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">0.390</text>
+  <text x="74.0" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0</text>
+  <text x="186.0" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0.25</text>
+  <text x="298.0" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0.5</text>
+  <text x="410.0" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=1</text>
+  <polyline fill="none" stroke="#3B82F6" stroke-width="2.5" points="74.0,157.9 186.0,184.3 298.0,188.2 410.0,175.9"/>
+  <circle cx="74.0" cy="157.9" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+  <text x="74.0" y="147.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">0.381</text>
+  <circle cx="186.0" cy="184.3" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+  <text x="186.0" y="174.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">0.373</text>
+  <circle cx="298.0" cy="188.2" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+  <text x="298.0" y="178.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">0.372</text>
+  <circle cx="410.0" cy="175.9" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+  <text x="410.0" y="165.9" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">0.376</text>
+  <polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="74.0,257.1 186.0,294.7 298.0,307.3 410.0,326.2"/>
+  <circle cx="74.0" cy="257.1" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
+  <text x="74.0" y="273.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">0.353</text>
+  <circle cx="186.0" cy="294.7" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
+  <text x="186.0" y="310.7" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">0.342</text>
+  <circle cx="298.0" cy="307.3" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
+  <text x="298.0" y="323.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">0.338</text>
+  <circle cx="410.0" cy="326.2" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
+  <text x="410.0" y="342.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">0.333</text>
+  <text x="478.0" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">Test Bias % (0% = unbiased)</text>
+  <line x1="478.0" y1="372.0" x2="814.0" y2="372.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="470.0" y="376.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">-12.0%</text>
+  <line x1="478.0" y1="310.5" x2="814.0" y2="310.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="470.0" y="314.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">-8.0%</text>
+  <line x1="478.0" y1="249.0" x2="814.0" y2="249.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="470.0" y="253.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">-4.0%</text>
+  <line x1="478.0" y1="187.5" x2="814.0" y2="187.5" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="470.0" y="191.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">+0.0%</text>
+  <line x1="478.0" y1="126.0" x2="814.0" y2="126.0" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="470.0" y="130.0" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">+4.0%</text>
+  <line x1="478.0" y1="187.5" x2="814.0" y2="187.5" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="478.0" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0</text>
+  <text x="590.0" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0.25</text>
+  <text x="702.0" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=0.5</text>
+  <text x="814.0" y="392" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#475569">alpha=1</text>
+  <polyline fill="none" stroke="#3B82F6" stroke-width="2.5" points="478.0,308.4 590.0,259.3 702.0,228.5 814.0,153.4"/>
+  <circle cx="478.0" cy="308.4" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+  <text x="478.0" y="298.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">-7.9%</text>
+  <circle cx="590.0" cy="259.3" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+  <text x="590.0" y="249.3" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">-4.7%</text>
+  <circle cx="702.0" cy="228.5" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+  <text x="702.0" y="218.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">-2.7%</text>
+  <circle cx="814.0" cy="153.4" r="4.5" fill="#3B82F6" stroke="#FFF" stroke-width="1.5"/>
+  <text x="814.0" y="143.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#3B82F6">+2.2%</text>
+  <polyline fill="none" stroke="#0F766E" stroke-width="2.5" points="478.0,341.8 590.0,302.4 702.0,279.1 814.0,225.0"/>
+  <circle cx="478.0" cy="341.8" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
+  <text x="478.0" y="357.8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">-10.0%</text>
+  <circle cx="590.0" cy="302.4" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
+  <text x="590.0" y="318.4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">-7.5%</text>
+  <circle cx="702.0" cy="279.1" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
+  <text x="702.0" y="295.1" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">-6.0%</text>
+  <circle cx="814.0" cy="225.0" r="4.5" fill="#0F766E" stroke="#FFF" stroke-width="1.5"/>
+  <text x="814.0" y="241.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0F766E">-2.4%</text>
+  <text x="32" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#475569">Source: reports/modeling/upgraded/metrics.csv | Alpha=1.0 shifts all-days bias positive (+2.2%).</text>
 </svg>
