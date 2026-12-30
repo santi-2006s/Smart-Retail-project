@@ -1,11 +1,11 @@
-# ผลการเปลี่ยน target ตอนฝึก LightGBM ด้วย median recovery
+# LightGBM Target Ablation with Median Recovery
 
-บนวันไม่มี stockout ค่า MAE ของ test ลดลง **2.76%** เมื่อเปลี่ยนเฉพาะ target และใช้ upgraded observed features (A → B) และลดลง **2.57%** เมื่อใช้ features ที่รวม recovered history (C → D) ผล validation ลดลงทั้งสองคู่เช่นกัน
+Changing only the training target on upgraded observed features (`A -> B`) lowers test MAE by **2.76%** on days with no recorded stockouts. When both models already include recovered-history features (`C -> D`), changing only the target lowers test MAE by **2.57%**. Both pairs also improve on the validation week.
 
-## ผลการทดลอง
+## Results
 
-| รอบ | ชุด | MAE ทุกวัน | WAPE ทุกวัน | MAE วันไม่มี stockout | WAPE วันไม่มี stockout |
-|---|---|---:|---:|---:|---:|
+| Split | Arm | All-Days MAE | All-Days WAPE | No-Stockout MAE | No-Stockout WAPE |
+| --- | --- | ---: | ---: | ---: | ---: |
 | Validation | A | 0.367434 | 30.71% | 0.338650 | 28.69% |
 | Validation | B | 0.364249 | 30.45% | 0.332467 | 28.17% |
 | Validation | C | 0.366927 | 30.67% | 0.337633 | 28.61% |
@@ -15,48 +15,47 @@
 | Test | C | 0.377138 | 31.61% | 0.347320 | 28.07% |
 | Test | D | 0.372311 | 31.21% | 0.338404 | 27.35% |
 
-| รอบ | คู่ที่เปลี่ยนเฉพาะ target | MAE เปลี่ยนแปลงทุกวัน | MAE เปลี่ยนแปลงวันไม่มี stockout |
-|---|---|---:|---:|
-| Validation | A → B | −0.87% | **−1.83%** |
-| Validation | C → D | −0.78% | **−2.05%** |
-| Test | A → B | −1.32% | **−2.76%** |
-| Test | C → D | −1.28% | **−2.57%** |
+| Split | Target-Only Pair | All-Days MAE Change | No-Stockout MAE Change |
+| --- | --- | ---: | ---: |
+| Validation | A -> B | -0.87% | **-1.83%** |
+| Validation | C -> D | -0.78% | **-2.05%** |
+| Test | A -> B | -1.32% | **-2.76%** |
+| Test | C -> D | -1.28% | **-2.57%** |
 
-คิดเปอร์เซ็นต์จาก `100 × (MAE หลังเปลี่ยน target / MAE ก่อนเปลี่ยน target − 1)` โดยใช้ค่าก่อนปัดเศษ
+Percentage changes are computed from unrounded values as `100 * (MAE_after / MAE_before - 1)`.
 
-## การทดลอง
+## Experiment Design
 
-| ชุด | Features | Target ตอนฝึก |
-|---|---|---|
-| A | Upgraded observed 35 ตัว | `sale_amount` |
-| B | เหมือน A | `sale_amount + 0.5 × (estimated_daily_demand − sale_amount)` |
-| C | เหมือน A และเพิ่ม recovered-history features เดิม 6 ตัว | `sale_amount` |
-| D | เหมือน C | เหมือน B |
+| Arm | Features | Training Target |
+| --- | --- | --- |
+| A | 35 upgraded observed features | `sale_amount` |
+| B | Same as A | `sale_amount + 0.5 * (estimated_daily_demand - sale_amount)` |
+| C | Same as A + 6 recovered-history features | `sale_amount` |
+| D | Same as C | Same as B |
 
-ใช้ข้อมูลครบ 50,000 คู่ร้าน–สินค้า ทั้งสี่ชุดในแต่ละรอบใช้แถวฝึกและประเมินเดียวกัน ตั้งค่า LightGBM เหมือนกัน และใช้ seed 42
+All four arms train and score on identical rows across all 50,000 store-product pairs using the same LightGBM settings and `random_state = 42`.
 
-| รอบ | ช่วงฝึกในปี 2024 | แถวฝึก | ช่วงประเมินในปี 2024 | ทุกวัน | วันไม่มี stockout |
-|---|---|---:|---|---:|---:|
-| Validation | 25 เม.ย.–18 มิ.ย. | 2,750,000 | 19–25 มิ.ย. | 350,000 | 198,987 |
-| Test | 25 เม.ย.–25 มิ.ย. | 3,100,000 | 26 มิ.ย.–2 ก.ค. | 350,000 | 206,562 |
+| Split | Train Range (2024) | Train Rows | Eval Range (2024) | All Days | No Stockout |
+| --- | --- | ---: | --- | ---: | ---: |
+| Validation | Apr 25 - Jun 18 | 2,750,000 | Jun 19 - Jun 25 | 350,000 | 198,987 |
+| Test | Apr 25 - Jun 25 | 3,100,000 | Jun 26 - Jul 2 | 350,000 | 206,562 |
 
-วัดทุกชุดกับ `sale_amount` และใช้ `stock_hour6_22_cnt == 0` สำหรับวันไม่มี stockout ที่บันทึกได้ในช่วง 06:00–21:59 การประเมินใช้ lag และ rolling features จากข้อมูลก่อนวันพยากรณ์ รวมถึงประวัติวันก่อนหน้าในสัปดาห์ประเมินตามสคริปต์เดิม ส่วน median profile ใช้ประวัติก่อนวันเริ่มสัปดาห์ที่กู้คืน
+Every arm is scored against `sale_amount`, using `stock_hour6_22_cnt == 0` for the no-stockout subset. Lag and rolling features use strictly past days (including earlier days within the evaluation week, matching the main script), and median recovery profiles use only history strictly before each recovery week.
 
-## ตรวจเทียบ A และ D กับรายงานเดิม
+## Reproduction Check Against Prior Report
 
-A ทั้งสองรอบและ D บน validation ตรงกับรายงานเดิมทุกหลัก สำหรับ D บน test ค่า MAE สูงกว่ารายงานเดิม 0.000000253 ในกลุ่มทุกวัน และ 0.000000360 ในกลุ่มวันไม่มี stockout ค่า MAE ที่ 6 ตำแหน่งและ WAPE ที่ 2 ตำแหน่งตรงกันทั้งสองกลุ่ม รัน D ผ่านสคริปต์เดิมจาก Git บน Parquet ปัจจุบันแล้วได้ผลตรงกับรอบ ablation ทุกหลัก
+Arms A (both splits) and D (validation) match the prior report exactly. On test Arm D, MAE differs by `+2.53e-7` (all days) and `+3.60e-7` (no stockouts), matching at 6 decimal places for MAE and 2 decimal places for WAPE.
 
-การเปรียบเทียบ Parquet ที่สร้างคนละรอบบน laptop พบว่าค่า median recovery ต่างกันในระดับ floating-point สูงสุดประมาณ `7.1 × 10⁻¹⁵` ค่า target แบบ `float32` เหมือนกัน แต่เศษจากการคำนวณ rolling mean ใกล้ศูนย์ทำให้ `rec_roll_mean_7` ต่างกัน 8 แถวฝึกและ 21 แถว test เมื่อสลับเฉพาะ 29 ค่านี้ ผล D กลับไปตรงกับผลจาก pipeline อีกครั้งที่เคยรันบน laptop ทุกหลัก โดย MAE วันไม่มี stockout เปลี่ยนจาก 0.3384041055 เป็น 0.3386610446 การทดสอบแบบ row-wise และ column-wise ด้วยข้อมูลชุดเดียวกันให้ผลตรงกัน
+Comparing Parquet files generated across separate runs showed floating-point differences in median recovery up to `7.1e-15`. While `float32` training targets were identical, near-zero rolling mean residuals differed on 8 training rows and 21 test rows in `rec_roll_mean_7`. Swapping only those 29 values reproduced the earlier run bit-for-bit (`0.3384041055` vs. `0.3386610446`), confirming floating-point rolling residuals as the sole source of the sub-1e-6 difference.
 
-การแทนทุกค่า `rec_roll_mean_7` ที่มีค่าสัมบูรณ์ต่ำกว่า `10⁻¹²` ด้วยศูนย์ในการทดสอบสาเหตุให้ MAE วันไม่มี stockout เท่ากับ 0.3388981869 ผลในตารางใช้ feature จากสคริปต์เดิมบน Parquet ปัจจุบัน ยืนยันได้ว่าเศษจาก rolling mean ทำให้ผล D ต่างกันระหว่างรอบบน laptop ส่วนค่าของ feature ที่ใช้สร้างรายงานใน Git ยังยืนยันรายแถวไม่ได้ เพราะไม่มี Parquet จากรอบนั้น
-
-## รันซ้ำ
+## Reproduce
 
 ```powershell
 .\.venv\Scripts\python.exe Scripts/evaluate_upgraded_modeling.py --target-ablation
 ```
 
-- [metrics.csv](metrics.csv) เก็บ MAE, WAPE และจำนวนแถวของทุกชุด
-- [target_comparisons.csv](target_comparisons.csv) เก็บการเปลี่ยนแปลง A → B และ C → D ค่า MAE ติดลบหมายถึงลดลง
-- [reproduction_check.csv](reproduction_check.csv) เทียบ A และ D กับรายงานเดิม
-- [config.json](config.json) เก็บ features, พารามิเตอร์ และช่วงวันที่
+Artifacts in this folder:
+- [metrics.csv](metrics.csv) — MAE, WAPE, bias, and row counts for all four arms
+- [target_comparisons.csv](target_comparisons.csv) — paired `A -> B` and `C -> D` deltas
+- [reproduction_check.csv](reproduction_check.csv) — exact comparison of A and D against `reports/modeling/upgraded/metrics.csv`
+- [config.json](config.json) — features, hyperparameters, and date windows

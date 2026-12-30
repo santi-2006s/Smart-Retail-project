@@ -1,0 +1,14 @@
+{
+  "test_rows_all": 350000,
+  "test_rows_no_stockout": 206562,
+  "cost_3to1_no_stockout_reduction_pct": 9.52084726400618,
+  "cost_3to1_all_days_reduction_pct": 9.26045241427272,
+  "major_drift_features": [
+    "avg_temperature",
+    "precpt",
+    "avg_humidity"
+  ],
+  "moderate_drift_features": [
+    "avg_wind_level"
+  ]
+}

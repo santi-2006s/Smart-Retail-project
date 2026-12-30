@@ -1,86 +1,86 @@
-# ข้อมูล FreshRetailNet-50K
+# FreshRetailNet-50K Dataset
 
-**1 แถว = 1 ร้าน × 1 สินค้า × 1 วัน** ระบุด้วย `store_id`, `product_id`, `dt` แต่ละแถวมีทั้งยอดขายรวมรายวันและข้อมูลรายชั่วโมง 24 ค่า เรียงจาก 00:00 ถึง 23:00
+Each row represents one store-product-day (`store_id`, `product_id`, `dt`). Alongside daily totals and context covariates, each row stores two 24-element hourly arrays ordered from 00:00 to 23:00.
 
-## คอลัมน์
+## Raw Schema
 
-| คอลัมน์ | ชนิดข้อมูล | ความหมายและรูปแบบค่า |
-|---|---|---|
-| `city_id`, `store_id`, `product_id` | `int64` | รหัสหมวดหมู่ของเมือง ร้าน และสินค้า ตามลำดับ |
-| `dt` | `string` | วันที่รูปแบบ `YYYY-MM-DD` เช่น `2024-03-28` |
-| `management_group_id` | `int64` | รหัสกลุ่มจัดการสินค้า |
-| `first_category_id`, `second_category_id`, `third_category_id` | `int64` | รหัสหมวดสินค้าระดับ 1, 2 และ 3 |
-| `sale_amount` | `float64` | ปริมาณที่ขายได้ทั้งวัน ผู้เผยแพร่ปรับสเกลด้วยการคูณค่าคงที่ |
-| `hours_sale` | `list<float64>` | ปริมาณที่ขายได้รายชั่วโมงในสเกลเดียวกัน ผลรวม 24 ค่าตรงกับ `sale_amount` โดยอาจต่างเล็กน้อยจากการคำนวณทศนิยม |
-| `hours_stock_status` | `list<int64>` | สถานะรายชั่วโมง 24 ค่า โดย `1` = ของหมด, `0` = มีของ |
-| `stock_hour6_22_cnt` | `int32` | จำนวนชั่วโมงที่ของหมดในช่วง 06:00–21:59 มีค่า 0–16 |
-| `discount` | `float64` | สัดส่วนราคาที่จ่าย `1.0` = ราคาเต็ม, `0.9` = ลด 10% |
-| `holiday_flag`, `activity_flag` | `int32` | ตัวบ่งชี้วันหยุดและกิจกรรม ตามลำดับ |
-| `precpt`, `avg_temperature`, `avg_humidity`, `avg_wind_level` | `float64` | ปริมาณฝนรวม อุณหภูมิเฉลี่ย ความชื้นเฉลี่ย และระดับแรงลมเฉลี่ย ตามลำดับ |
+| Column | Type | Description |
+| --- | --- | --- |
+| `city_id`, `store_id`, `product_id` | `int64` | Categorical IDs for city, store, and product |
+| `dt` | `string` | Sale date in `YYYY-MM-DD` format (e.g., `2024-03-28`) |
+| `management_group_id` | `int64` | High-level product management group ID |
+| `first_category_id`, `second_category_id`, `third_category_id` | `int64` | Product category hierarchy (levels 1 to 3) |
+| `sale_amount` | `float64` | Total daily recorded sales (scaled by a constant factor by the dataset publisher) |
+| `hours_sale` | `list<float64>` | 24 hourly sales values on the same scale; sum matches `sale_amount` up to floating-point rounding |
+| `hours_stock_status` | `list<int64>` | 24 hourly stock flags (`1` = out of stock, `0` = in stock) |
+| `stock_hour6_22_cnt` | `int32` | Number of stockout hours between 06:00 and 21:59 (range `0` to `16`) |
+| `discount` | `float64` | Price ratio paid (`1.0` = full price, `0.9` = 10% discount) |
+| `holiday_flag`, `activity_flag` | `int32` | Binary indicators for public holidays and promotional activity |
+| `precpt`, `avg_temperature`, `avg_humidity`, `avg_wind_level` | `float64` | Daily precipitation, mean temperature, mean humidity, and mean wind level |
 
-## ลักษณะข้อมูลในชุด Train
+## Training Set Characteristics
 
-อิงจากผลที่บันทึกไว้ใน [EDA.ipynb](notebooks/EDA.ipynb)
+Verified in [notebooks/EDA.ipynb](notebooks/EDA.ipynb):
 
-- เป็นอนุกรมเวลารายวันแยกตามคู่ร้าน–สินค้า โดยแต่ละแถวมีข้อมูลรายชั่วโมงประกอบ
-- ทั้งสองคอลัมน์รายชั่วโมงมีลิสต์ยาว 24 ค่าครบทั้ง 4,500,000 แถว
-- ไม่พบค่าที่หายระดับแถวในแต่ละคอลัมน์ และไม่พบคีย์ `store_id` + `product_id` + `dt` ซ้ำ
-- `sale_amount` อยู่ระหว่าง 0 ถึง 44.9 ในสเกลของชุดข้อมูล มัธยฐาน 0.7 และมี 4.46% ของแถวที่ยอดขายเป็นศูนย์
-- 44.27% ของแถวมีสินค้าหมดอย่างน้อย 1 ชั่วโมงในช่วง 06:00–21:59
+- Daily time series per `(store_id, product_id)` pair with paired 24-hour arrays.
+- All 4,500,000 training rows have complete 24-element lists for both `hours_sale` and `hours_stock_status`.
+- No row-level nulls and no duplicate `(store_id, product_id, dt)` keys.
+- `sale_amount` ranges from `0` to `44.9` (median `0.7`), with `4.46%` zero-sales days.
+- `44.27%` of training rows experience at least one stockout hour between 06:00 and 21:59.
 
-## ตัวอย่างการอ่าน
+## Reading Example
 
-ถ้า `hours_sale[14] = 0` และ `hours_stock_status[14] = 1` หมายถึงช่วง 14:00–14:59 ขายได้ 0 และสินค้าหมด ถ้าของหมดเพียงชั่วโมงนี้ในช่วง 06:00–21:59 ค่า `stock_hour6_22_cnt` จะเท่ากับ `1`
+If `hours_sale[14] = 0` and `hours_stock_status[14] = 1`, the item sold 0 units and was out of stock during 14:00-14:59. If that was the only stockout hour between 06:00 and 21:59, `stock_hour6_22_cnt` equals `1`.
 
-ยอดขายที่บันทึกได้อาจต่ำกว่าความต้องการจริงเมื่อสินค้าหมด โปรเจกต์นี้จึงใช้สถานะรายชั่วโมงช่วยประมาณความต้องการที่ไม่ได้สะท้อนในยอดขาย เพื่อนำไปพยากรณ์ความต้องการวันถัดไปของแต่ละคู่ร้าน–สินค้า
+Because recorded sales can understate demand during stockout hours, this project uses the hourly stock status to estimate lost sales before training next-day demand forecasts.
 
-## ไฟล์ข้อมูล
+## Raw Files
 
-| ไฟล์ | ช่วงวันที่ | จำนวนแถว |
-|---|---|---:|
-| `data/raw/data/train.parquet` | 2024-03-28 ถึง 2024-06-25 | 4,500,000 |
-| `data/raw/data/eval.parquet` | 2024-06-26 ถึง 2024-07-02 | 350,000 |
+| File | Date Range | Rows |
+| --- | --- | ---: |
+| `data/raw/data/train.parquet` | 2024-03-28 to 2024-06-25 | 4,500,000 |
+| `data/raw/data/eval.parquet` | 2024-06-26 to 2024-07-02 | 350,000 |
 
-## ข้อมูลหลัง Preprocess
+## Processed Files
 
-[Scripts/prepare.py](Scripts/prepare.py) รวมข้อมูล raw ทั้งสองชุดและบันทึกที่ `data/processed/` คอลัมน์ `split` เก็บค่า `train` หรือ `eval` ตามไฟล์ต้นทาง ช่วงวันที่ของแต่ละชุดตามตารางข้างบน ชนิดข้อมูลในตารางใช้ชื่อแบบ Polars
+[Scripts/prepare.py](Scripts/prepare.py) combines both raw splits into `data/processed/` and adds a `split` column (`train` or `eval`). Types below use Polars names.
 
-| ไฟล์ | หน่วยของ 1 แถว | จำนวนแถว |
-|---|---|---:|
-| `data/processed/daily.parquet` | ร้าน × สินค้า × วัน | 4,850,000 |
-| `data/processed/hourly.parquet` | ร้าน × สินค้า × วัน × ชั่วโมง | 116,400,000 |
+| File | Grain | Rows |
+| --- | --- | ---: |
+| `data/processed/daily.parquet` | store x product x day | 4,850,000 |
+| `data/processed/hourly.parquet` | store x product x day x hour | 116,400,000 |
 
-### daily.parquet
+### `daily.parquet`
 
-คีย์คือ `store_id` + `product_id` + `dt` เก็บคอลัมน์รายวันเดิมตามตาราง raw ยกเว้น `hours_sale` และ `hours_stock_status` ที่แยกไปอยู่ในไฟล์รายชั่วโมง `sale_amount` ยังเป็นยอดขายรวม 24 ชั่วโมง
+Key: `(store_id, product_id, dt)`. Keeps all daily raw columns except `hours_sale` and `hours_stock_status` (moved to `hourly.parquet`).
 
-| คอลัมน์ที่เพิ่มหรือเปลี่ยน | ชนิดข้อมูล | ความหมาย |
-|---|---|---|
-| `dt` | `Date` | วันที่ขาย แปลงจากข้อความใน raw |
-| `split` | `String` | ชุดข้อมูลต้นทาง `train` หรือ `eval` |
-| `has_24_hours` | `Boolean` | ลิสต์ยอดขายและสถานะสต็อกมี 24 ค่าทั้งคู่ |
-| `has_known_hourly_sales` | `Boolean` | ยอดขายรายชั่วโมงทุกค่าเป็นตัวเลขจำกัด |
-| `has_known_hourly_stock` | `Boolean` | สถานะสต็อกรายชั่วโมงทุกค่าเป็น `0` หรือ `1` |
-| `hourly_sales_match_daily` | `Boolean` | ผลรวมยอดขายรายชั่วโมงต่างจาก `sale_amount` ไม่เกิน `1e-6` |
-| `hourly_stock_matches_daily` | `Boolean` | จำนวนชั่วโมงที่สินค้าหมดในช่วง 06:00–21:59 ตรงกับ `stock_hour6_22_cnt` |
-| `is_complete_day` | `Boolean` | ผ่านการตรวจทั้ง 5 ข้อข้างบน |
+| Added / Updated Column | Type | Meaning |
+| --- | --- | --- |
+| `dt` | `Date` | Parsed date from raw string |
+| `split` | `String` | Source split (`train` or `eval`) |
+| `has_24_hours` | `Boolean` | Both hourly lists have length 24 |
+| `has_known_hourly_sales` | `Boolean` | All 24 hourly sales values are finite numbers |
+| `has_known_hourly_stock` | `Boolean` | All 24 hourly stock flags are `0` or `1` |
+| `hourly_sales_match_daily` | `Boolean` | Sum of hourly sales is within `1e-6` of `sale_amount` |
+| `hourly_stock_matches_daily` | `Boolean` | Sum of 06:00-21:59 stock flags equals `stock_hour6_22_cnt` |
+| `is_complete_day` | `Boolean` | Passes all five quality checks above |
 
-### hourly.parquet
+### `hourly.parquet`
 
-คีย์คือ `store_id` + `product_id` + `dt` + `hour` แตกเฉพาะวันที่มีลิสต์ครบ 24 ค่าทั้งคู่ โดยจับยอดขายกับสถานะสต็อกที่ index เดียวกัน วันใดผ่านแค่การตรวจความยาวก็ยังปรากฏได้ ให้ใช้ `is_complete_day` ตรวจว่าผ่านครบทุกข้อหรือไม่
+Key: `(store_id, product_id, dt, hour)`. Explodes every day with 24-hour arrays so sales and stock status stay aligned by hour. Filter on `is_complete_day == true` to ensure full quality checks pass.
 
-| คอลัมน์ | ชนิดข้อมูล | ความหมาย |
-|---|---|---|
-| `store_id`, `product_id` | `Int64` | รหัสร้านและสินค้า |
-| `dt` | `Date` | วันที่ขาย |
-| `split` | `String` | ชุดข้อมูลต้นทาง `train` หรือ `eval` |
-| `third_category_id` | `Int64` | รหัสหมวดหมู่สินค้าระดับ 3 |
-| `is_complete_day` | `Boolean` | ผลตรวจคุณภาพของวันเดียวกันจากตารางรายวัน |
-| `hourly_sales` | `Float64` | ยอดขายที่บันทึกในชั่วโมงนั้น จาก `hours_sale` |
-| `stock_status` | `Int64` | สถานะจาก `hours_stock_status` โดย `1` = หมด และ `0` = มีสินค้า |
-| `hour` | `UInt8` | ชั่วโมง 0–23 เช่น `14` คือ 14:00–14:59 |
-| `is_stockout` | `Boolean` | `true` เมื่อสินค้าหมด, `false` เมื่อมีสินค้า, `null` เมื่อสถานะหายหรืออยู่นอกช่วง 0–1 |
+| Column | Type | Meaning |
+| --- | --- | --- |
+| `store_id`, `product_id` | `Int64` | Store and product IDs |
+| `dt` | `Date` | Sale date |
+| `split` | `String` | Source split (`train` or `eval`) |
+| `third_category_id` | `Int64` | Level-3 category ID |
+| `is_complete_day` | `Boolean` | Daily quality flag carried from `daily.parquet` |
+| `hourly_sales` | `Float64` | Recorded sales for the hour (from `hours_sale`) |
+| `stock_status` | `Int64` | Stock flag from `hours_stock_status` (`1` = stockout, `0` = in stock) |
+| `hour` | `UInt8` | Hour of day `0`-`23` (e.g., `14` = 14:00-14:59) |
+| `is_stockout` | `Boolean` | `true` if out of stock, `false` if in stock, `null` if missing/invalid |
 
-สำหรับ demand recovery ใช้ `hourly.parquet` โดยเลือก `hour` 6–21 และ `is_complete_day = true` ค่า `hourly_sales` ยังเป็นยอดขายที่บันทึกก่อนประมาณ demand ที่หายไป
+Demand recovery reads `hourly.parquet` filtered to `hour` 6-21 and `is_complete_day = true`. Hours outside 06:00-21:59 are unmonitored and excluded from stockout recovery.
 
-[แหล่งข้อมูล FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) · [Notebook สำหรับสำรวจข้อมูล](notebooks/EDA.ipynb)
+Source: [FreshRetailNet-50K on Hugging Face](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) | [EDA Notebook](notebooks/EDA.ipynb)
